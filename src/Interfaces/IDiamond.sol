@@ -1,0 +1,24 @@
+// SPDX-License-Identifier: MIT
+pragma solidity 0.8.30;
+
+interface IDiamond {
+    enum FacetCutAction {
+        Add,
+        Replace,
+        Remove
+    }
+
+    struct DiamondArgs {
+        address owner;
+        address init;
+        bytes initCalldata;
+    }
+
+    struct FacetCut {
+        address facetAddress;
+        FacetCutAction action;
+        bytes4[] functionSelectors;
+    }
+
+    event DiamondCut(FacetCut[] _diamondCut, address _init, bytes _calldata);
+}
